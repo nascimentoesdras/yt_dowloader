@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Ambiente Virtual
+venv/
+.venv/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.ipynb_checkpoints
+
+# Senhas e Variáveis
+.env
+*.log
+*.sqlite3
+

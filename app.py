@@ -1,29 +1,27 @@
-from pytubefix import YouTube
-from pytubefix.cli import on_progress
+from functions import audio_downloader, video_downloader, playlist_downloader, dowload_all_videos_from_channel
 
-yt_url = input("Insira a URL: ")
+def main():
+    print("Bem-vindo ao YouTube Downloader!")
+    yt_url = input("Por favor insira a URL: ")
+    print("Agora escolha uma opção:")
+    print("1. Baixar apenas o áudio")
+    print("2. Baixar o vídeo")
+    print("3. Baixar uma playlist")
+    print("4. Baixar todos os vídeos de um canal")
 
-# Condiciona baixar audio ou vídeo
-option = input("Deseja baixar o áudio ou o vídeo? (a/v): ").lower()
-if option == "a":
-    yt = YouTube(yt_url, on_progress_callback=on_progress)
-    print("Você está baixando apenas o áudio de...")
-    print(f"Title: {yt.title}")
-    print(f"Author: {yt.author}")
+    choice = input("Digite o número da opção desejada: ")
 
-    stream = yt.streams.get_audio_only()
-    stream.download(output_path="./downloads")
+    if choice == "1":
+        audio_downloader(yt_url)
+    elif choice == "2":
+        video_downloader(yt_url)
+    elif choice == "3":
+        playlist_downloader(yt_url)
+    elif choice == "4":
+        dowload_all_videos_from_channel(yt_url)
+    else:
+        print("Opção inválida. Por favor, escolha uma opção válida.")
 
-elif option == "v":
-    yt = YouTube(yt_url, on_progress_callback=on_progress)
-    print("Você está baixando...")
-    print(f"Title: {yt.title}")
-    print(f"Author: {yt.author}")
-
-    stream = yt.streams.get_highest_resolution()
-    stream.download(output_path="./downloads")
-
-print("Download completed!")
 
 if __name__ == "__main__":
-    pass
+    main()

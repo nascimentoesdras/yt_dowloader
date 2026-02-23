@@ -30,8 +30,6 @@ def playlist_downloader(yt_url):
 def dowload_all_videos_from_channel(yt_url):
         c = Channel(yt_url)
         print("Você está baixando todos os vídeos do canal...")
-        print(f"Title: {c.title}")
-        print(f"Author: {c.author}")
         for video in c.videos:
             stream = video.streams.get_highest_resolution()
             stream.download(output_path="./downloads")
